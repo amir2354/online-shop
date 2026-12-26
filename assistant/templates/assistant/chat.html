@@ -13,7 +13,7 @@
     --chat-ease: cubic-bezier(0.23, 1, 0.32, 1);
     max-width: 42rem;
     margin: 0 auto;
-    padding: 1.5rem 1rem 2.5rem;
+    padding: 1.5rem 1rem 7.5rem;
     color: var(--chat-ink);
     font-family: inherit;
   }
@@ -151,6 +151,35 @@
     white-space: nowrap;
   }
 
+  .chat-composer {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 20;
+    padding: 0.75rem 1rem calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    background: var(--blush-soft);
+    border-top: 1px solid var(--chat-petal);
+    box-shadow: 0 -10px 30px rgba(194, 51, 106, 0.08);
+  }
+
+  .chat-composer-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+
+  .chat-composer-inner .chat-form {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .chat-new {
+    flex: none;
+    white-space: nowrap;
+  }
+
   .chat-form {
     display: flex;
     align-items: center;
@@ -281,24 +310,27 @@
   {% endwith %}
 </div>
 
-{% if history %}
-<form method="post">
-  {% csrf_token %}
-  <button class="chat-chip" type="submit" name="new_chat">گفت‌وگوی جدید</button>
-</form>
-<br>
-{% endif %}
+<div class="chat-composer">
+  <div class="chat-composer-inner">
+    {% if history %}
+    <form method="post">
+      {% csrf_token %}
+      <button class="chat-chip chat-new" type="submit" name="new_chat">گفت‌وگوی جدید</button>
+    </form>
+    {% endif %}
 
-  <form class="chat-form" method="post" id="chat-form">
-    {% csrf_token %}
-    <input class="chat-input" type="text" name="question" maxlength="300" autocomplete="off" required
-           placeholder="{% if question %}سؤال بعدی را بنویس{% else %}مثلاً: ساعت زنانه دارید؟{% endif %}"
-           aria-label="سؤال درباره‌ی محصولات">
-    <button class="chat-send" type="submit">
-      <span>بپرس</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
-    </button>
-  </form>
+    <form class="chat-form" method="post" id="chat-form">
+      {% csrf_token %}
+      <input class="chat-input" type="text" name="question" maxlength="300" autocomplete="off" required
+             placeholder="{% if question %}سؤال بعدی را بنویس{% else %}مثلاً: ساعت زنانه دارید؟{% endif %}"
+             aria-label="سؤال درباره‌ی محصولات">
+      <button class="chat-send" type="submit">
+        <span>بپرس</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+      </button>
+    </form>
+  </div>
+</div>
 </section>
 
 <script>
