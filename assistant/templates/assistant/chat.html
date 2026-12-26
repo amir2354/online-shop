@@ -9,12 +9,23 @@
     --chat-petal: #f8d3de;
     --chat-rose: #c2336a;
     --chat-rose-deep: #a42658;
+    --chat-surface: #fff;
     --chat-ease: cubic-bezier(0.23, 1, 0.32, 1);
     max-width: 42rem;
     margin: 0 auto;
     padding: 1.5rem 1rem 2.5rem;
     color: var(--chat-ink);
     font-family: inherit;
+  }
+
+  :root[data-theme="dark"] .chat {
+    --chat-ink: #f7e9ef;
+    --chat-muted: #c4a3b2;
+    --chat-blush: #321a25;
+    --chat-petal: #4a2536;
+    --chat-rose: #d6457f;
+    --chat-rose-deep: #ec7fa9;
+    --chat-surface: #26151d;
   }
 
   .chat-hero {
@@ -100,7 +111,7 @@
 
   .msg-bot {
     align-self: flex-end;
-    background: #fff;
+    background: var(--chat-surface);
     border: 1px solid var(--chat-petal);
     color: var(--chat-ink);
     border-end-end-radius: 0.3rem;
@@ -148,7 +159,7 @@
     padding-inline-start: 1.1rem;
     border: 1.5px solid var(--chat-petal);
     border-radius: 999px;
-    background: #fff;
+    background: var(--chat-surface);
     transition: border-color 140ms ease, outline-color 140ms ease;
     outline: 3px solid transparent;
   }
@@ -241,7 +252,7 @@
 </style>
 
 <section class="chat" dir="rtl" lang="fa">
-  {% if not question %}
+{% if not history and not question %}
   <header class="chat-hero">
     <h1>چی دنبالشی؟</h1>
     <p>قیمت، موجودی و پیشنهاد محصولات فروشگاه را از دستیار بپرس.</p>
@@ -253,12 +264,30 @@
   </header>
   {% endif %}
 
-  <div class="chat-thread" id="chat-thread" aria-live="polite">
-    {% if question %}
-    <div class="msg msg-user">{{ question }}</div>
-    <div class="msg msg-bot">{{ answer }}</div>
+<div class="chat-thread" id="chat-thread" aria-live="polite">
+  {% for item in history %}
+    {% if item.role == "user" %}
+      <div class="msg msg-user">{{ item.content }}</div>
+    {% else %}
+      <div class="msg msg-bot">{{ item.content }}</div>
     {% endif %}
-  </div>
+  {% endfor %}
+
+  {% with last=history|last %}
+    {% if question and last.content != answer %}
+      <div class="msg msg-user">{{ question }}</div>
+      <div class="msg msg-bot">{{ answer }}</div>
+    {% endif %}
+  {% endwith %}
+</div>
+
+{% if history %}
+<form method="post">
+  {% csrf_token %}
+  <button class="chat-chip" type="submit" name="new_chat">گفت‌وگوی جدید</button>
+</form>
+<br>
+{% endif %}
 
   <form class="chat-form" method="post" id="chat-form">
     {% csrf_token %}

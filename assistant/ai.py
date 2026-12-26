@@ -40,8 +40,9 @@ tools = [
 ]
 
 
-def answer_with_tools(question):
-    messages = [{"role" : "user", "content" : question}]
+def answer_with_tools(question, history):
+    messages = list(history)
+    messages.append({"role" : "user", "content" : question})
     message = client.messages.create(
         model= model_name,
         max_tokens= 2000,

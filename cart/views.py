@@ -7,8 +7,6 @@ from django.contrib import messages
 
 @login_required
 @require_POST
-@login_required
-@require_POST
 def add_to_cart(request, product_id):
     product = get_object_or_404(Product, id=product_id)
     if product.stock > 0:

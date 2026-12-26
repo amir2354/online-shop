@@ -14,11 +14,34 @@
     --home-line: rgba(61, 29, 43, 0.22);
     --home-line-strong: rgba(61, 29, 43, 0.45);
     --home-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --home-rose-hover: #a42658;
+    --home-ink-contrast: #fff;
+    --home-light-bg: #fff;
+    --home-light-ink: var(--home-plum);
+    --home-light-hover: var(--home-petal);
     max-width: 72rem;
     margin: 0 auto;
     padding: 1rem 1rem 4rem;
     color: var(--home-ink);
     font-family: inherit;
+  }
+
+  :root[data-theme="dark"] .home {
+    --home-ink: #f7e9ef;
+    --home-muted: #c4a3b2;
+    --home-blush: #26151d;
+    --home-tint: #321a25;
+    --home-petal: #4a2536;
+    --home-rose: #d6457f;
+    --home-rose-deep: #ec7fa9;
+    --home-rose-hover: #b8396d;
+    --home-plum: #3a1a2b;
+    --home-ink-contrast: #1a0f15;
+    --home-light-bg: #fff;
+    --home-light-ink: #2b1320;
+    --home-light-hover: #f8d3de;
+    --home-line: rgba(244, 170, 200, 0.18);
+    --home-line-strong: rgba(244, 170, 200, 0.4);
   }
 
   .home h1,
@@ -99,8 +122,8 @@
   }
 
   .home-btn-light {
-    background: #fff;
-    color: var(--home-plum);
+    background: var(--home-light-bg);
+    color: var(--home-light-ink);
   }
 
   .home-plate {
@@ -285,16 +308,16 @@
 
   @media (hover: hover) and (pointer: fine) {
     .home-btn-solid:hover {
-      background: var(--home-rose-deep);
+      background: var(--home-rose-hover);
     }
 
     .home-btn-ghost:hover {
       background: var(--home-ink);
-      color: #fff;
+      color: var(--home-ink-contrast);
     }
 
     .home-btn-light:hover {
-      background: var(--home-petal);
+      background: var(--home-light-hover);
     }
 
     .home-item:hover .home-photo img {
