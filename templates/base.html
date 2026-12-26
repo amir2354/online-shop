@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>فروشگاه</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body{% if request.resolver_match.url_name == 'cart_detail' %} data-cart-page{% endif %}>
+    <nav>
+        <a class="logo" href="{% url 'product_list' %}">فروشگاه</a>
+        <a class="link{% if request.resolver_match.url_name == 'product_list' %} current{% endif %}" href="{% url 'product_list' %}">محصولات</a>
+        {% if user.is_authenticated %}
+            <a class="link{% if request.resolver_match.url_name == 'cart_detail' %} current{% endif %}" href="{% url 'cart_detail' %}" data-cart>سبد خرید</a>
+            <a class="link{% if request.resolver_match.url_name == 'order_list' %} current{% endif %}" href="{% url 'order_list' %}">سفارش‌های من</a>
+            <form class="logout" method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">خروج</button>
+            </form>
+        {% else %}
+            <a class="link{% if request.resolver_match.url_name == 'login' %} current{% endif %}" href="{% url 'login' %}">ورود</a>
+            <a class="link{% if request.resolver_match.url_name == 'register' %} current{% endif %}" href="{% url 'register' %}">ثبت‌نام</a>
+        {% endif %}
+    </nav>
+
+    {% if messages %}
+        <div class="messages" role="status">
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <script src="{% static 'js/motion.js' %}"></script>
+</body>
+</html>

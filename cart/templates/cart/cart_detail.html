@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block content %}
+    <div class="page">
+        <h1>سبد خرید</h1>
+
+        {% if cart_items %}
+            <ul class="rows">
+                {% for item in cart_items %}
+                    <li class="row">
+                        {% if item.product.image %}
+                            <img class="thumb" src="{{ item.product.image.url }}" alt="">
+                        {% else %}
+                            <span class="thumb"></span>
+                        {% endif %}
+                        <div class="row-info">
+                            <a href="{% url 'product_detail' item.product.id %}">{{ item.product.name }}</a>
+                            <span class="muted">تعداد: {{ item.quantity }}</span>
+                        </div>
+                        <strong>{{ item.total_price|intcomma:False }} تومان</strong>
+                        <form method="post" action="{% url 'remove_from_cart' item.id %}" data-remove>
+                            {% csrf_token %}
+                            <button class="ghost" type="submit">حذف</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="summary">
+                <p>جمع کل: <strong>{{ total|intcomma:False }} تومان</strong></p>
+                <form method="post" action="{% url 'place_order' %}">
+                    {% csrf_token %}
+                    <button type="submit">ثبت سفارش</button>
+                </form>
+            </div>
+        {% else %}
+            <div class="empty">
+                <p>سبد خریدت خالیه.</p>
+                <a class="button" href="{% url 'product_list' %}">دیدن محصولات</a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

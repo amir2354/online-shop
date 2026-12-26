@@ -1,0 +1,15 @@
+@"
+venv/
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+.env
+Shop.rar
+AI ENG/
+seed.py
+seed_images/
+shop-frontend.zip
+shop-products.zip
+"@ | Set-Content .gitignore

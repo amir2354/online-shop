@@ -1,0 +1,511 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .home {
+    --home-ink: #3d1d2b;
+    --home-muted: #7d5a69;
+    --home-blush: #fff4f7;
+    --home-tint: #fdeaf0;
+    --home-petal: #f8d3de;
+    --home-rose: #c2336a;
+    --home-rose-deep: #a42658;
+    --home-plum: #2b1320;
+    --home-line: rgba(61, 29, 43, 0.22);
+    --home-line-strong: rgba(61, 29, 43, 0.45);
+    --home-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 4rem;
+    color: var(--home-ink);
+    font-family: inherit;
+  }
+
+  .home h1,
+  .home h2,
+  .home h3,
+  .home p,
+  .home ul,
+  .home ol {
+    margin: 0;
+    padding: 0;
+  }
+
+  .home ul,
+  .home ol {
+    list-style: none;
+  }
+
+  .home-hero {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding: 1.5rem 0 3.5rem;
+  }
+
+  .home-hero h1 {
+    max-width: 14em;
+    font-size: clamp(2.2rem, 6.5vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .home-lead {
+    max-width: 34ch;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+    line-height: 2;
+    color: var(--home-muted);
+  }
+
+  .home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 140ms var(--home-ease), background-color 140ms ease, color 140ms ease;
+  }
+
+  .home-btn:active {
+    transform: scale(0.97);
+  }
+
+  .home-btn:focus-visible,
+  .home-link:focus-visible {
+    outline: 2px solid var(--home-rose);
+    outline-offset: 3px;
+  }
+
+  .home-btn-solid {
+    background: var(--home-rose);
+    color: #fff;
+  }
+
+  .home-btn-ghost {
+    border: 1px dashed var(--home-line-strong);
+    color: var(--home-ink);
+  }
+
+  .home-btn-light {
+    background: #fff;
+    color: var(--home-plum);
+  }
+
+  .home-plate {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: 1.25rem;
+    background: var(--home-petal);
+  }
+
+  .home-plate img,
+  .home-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .home-section {
+    padding: 3.5rem 0;
+  }
+
+  .home-rule {
+    border-top: 1px dashed var(--home-line);
+  }
+
+  .home-h2 {
+    font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .home-cats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .home-cats li {
+    padding: 1.1rem 0;
+    border-top: 1px dashed var(--home-line);
+    font-size: 1.2rem;
+  }
+
+  .home-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .home-link {
+    color: var(--home-rose-deep);
+    font-weight: 700;
+    text-underline-offset: 0.35em;
+  }
+
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.25rem 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .home-photo {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: 1rem;
+    background: var(--home-petal);
+  }
+
+  .home-photo img {
+    transition: transform 600ms var(--home-ease);
+  }
+
+  .home-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--home-line);
+  }
+
+  .home-caption h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.7;
+  }
+
+  .home-caption p {
+    font-size: 0.9rem;
+    color: var(--home-muted);
+  }
+
+  .home-price {
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .home-assist {
+    margin: 1rem 0;
+    padding: 3rem 1.5rem;
+    border-radius: 1.5rem;
+    background: var(--home-plum);
+    color: #fff;
+  }
+
+  .home-assist h2 {
+    max-width: 14em;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.45;
+  }
+
+  .home-assist p {
+    max-width: 40ch;
+    margin-top: 1.25rem;
+    font-size: 1.1rem;
+    line-height: 2;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .home-assist .home-btn {
+    margin-top: 2rem;
+  }
+
+  .home-steps {
+    margin-top: 2rem;
+  }
+
+  .home-steps li {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.75rem 0;
+    border-top: 1px dashed var(--home-line);
+  }
+
+  .home-num {
+    flex: none;
+    min-width: 3.5rem;
+    font-size: 3.25rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--home-petal);
+  }
+
+  .home-steps h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .home-steps p {
+    max-width: 46ch;
+    margin-top: 0.5rem;
+    line-height: 2;
+    color: var(--home-muted);
+  }
+
+  .home-js .home-reveal {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 700ms var(--home-ease), transform 700ms var(--home-ease);
+  }
+
+  .home-js .home-reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .home-js .home-grid .home-reveal:nth-child(even) {
+    transition-delay: 90ms;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home-btn-solid:hover {
+      background: var(--home-rose-deep);
+    }
+
+    .home-btn-ghost:hover {
+      background: var(--home-ink);
+      color: #fff;
+    }
+
+    .home-btn-light:hover {
+      background: var(--home-petal);
+    }
+
+    .home-item:hover .home-photo img {
+      transform: scale(1.04);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .home {
+      padding-inline: 1.5rem;
+    }
+
+    .home-cats {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .home-grid {
+      gap: 3rem 2rem;
+    }
+
+    .home-grid .home-item:nth-child(even) {
+      margin-top: 4rem;
+    }
+
+    .home-assist {
+      padding: 4.5rem 3rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .home-hero {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      min-height: 34rem;
+      padding-bottom: 5rem;
+    }
+
+    .home-section {
+      padding: 5rem 0;
+    }
+
+    .home-cats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .home-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .home-grid .home-item:nth-child(even) {
+      margin-top: 0;
+    }
+
+    .home-grid .home-item:nth-child(3n + 2) {
+      margin-top: 4rem;
+    }
+
+    .home-how {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .home-how .home-h2 {
+      position: sticky;
+      top: 2rem;
+    }
+
+    .home-steps {
+      margin-top: 0;
+    }
+
+    .home-steps li:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-js .home-reveal {
+      transform: none;
+      transition: opacity 300ms ease;
+    }
+
+    .home-photo img {
+      transition: none;
+    }
+  }
+</style>
+<script>document.documentElement.classList.add("home-js");</script>
+
+<div class="home" dir="rtl" lang="fa">
+  <section class="home-hero">
+    <div>
+      <h1 class="home-reveal">چیزهای کوچکی که روزت را قشنگ می‌کنند</h1>
+      <p class="home-lead home-reveal">از اکسسوری مو تا کیف و کفش؛ همه‌چیز دخترانه، در یک‌جا.</p>
+      <div class="home-actions home-reveal">
+        <a class="home-btn home-btn-solid" href="{{ shop_url }}">دیدن محصولات</a>
+        <a class="home-btn home-btn-ghost" href="{% url 'chat' %}">از دستیار بپرس</a>
+      </div>
+    </div>
+    <div class="home-plate home-reveal">
+      {% if hero_product %}
+      <img src="{{ hero_product.image.url }}" alt="{{ hero_product.name }}">
+      {% endif %}
+    </div>
+  </section>
+
+  {% if categories %}
+  <section class="home-section home-rule">
+    <h2 class="home-h2 home-reveal">دسته‌های فروشگاه</h2>
+    <ul class="home-cats">
+      {% for category in categories %}
+      <li class="home-reveal">{{ category.name }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if featured %}
+  <section class="home-section home-rule">
+    <div class="home-head">
+      <h2 class="home-h2 home-reveal">تازه‌ترین محصولات</h2>
+      <a class="home-link" href="{{ shop_url }}">همه‌ی محصولات</a>
+    </div>
+    <div class="home-grid">
+      {% for product in featured %}
+      <article class="home-item home-reveal">
+        <div class="home-photo">
+          {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+          {% endif %}
+        </div>
+        <div class="home-caption">
+          <div>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.category.name }}</p>
+          </div>
+          <span class="home-price">{{ product.price|floatformat:"0g" }} تومان</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="home-assist home-reveal">
+    <h2>نمی‌دانی چه بخری؟</h2>
+    <p>قیمت و موجودی هر محصول را بپرس، یا بگو بودجه‌ات چقدر است تا برایت چیزی مناسب پیدا کند.</p>
+    <a class="home-btn home-btn-light" href="{% url 'chat' %}">شروع گفت‌وگو</a>
+  </section>
+
+  <section class="home-section home-how">
+    <h2 class="home-h2 home-reveal">سفارش دادن چطور است؟</h2>
+    <ol class="home-steps">
+      <li class="home-reveal">
+        <span class="home-num" aria-hidden="true">۱</span>
+        <div>
+          <h3>ورود یا ثبت‌نام</h3>
+          <p>با یک حساب کاربری وارد فروشگاه شو.</p>
+        </div>
+      </li>
+      <li class="home-reveal">
+        <span class="home-num" aria-hidden="true">۲</span>
+        <div>
+          <h3>انتخاب محصول</h3>
+          <p>از لیست محصولات، چیزی را که می‌خواهی به سبد خرید اضافه کن.</p>
+        </div>
+      </li>
+      <li class="home-reveal">
+        <span class="home-num" aria-hidden="true">۳</span>
+        <div>
+          <h3>بررسی سبد خرید</h3>
+          <p>مجموع قیمت را ببین و اگر لازم بود محصولی را حذف کن.</p>
+        </div>
+      </li>
+      <li class="home-reveal">
+        <span class="home-num" aria-hidden="true">۴</span>
+        <div>
+          <h3>ثبت سفارش</h3>
+          <p>سفارش را ثبت کن و بعداً در بخش سفارش‌های من ببینش.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll(".home-reveal");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach(function (el) {
+        el.classList.add("is-in");
+      });
+      return;
+    }
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    items.forEach(function (el) {
+      observer.observe(el);
+    });
+  })();
+</script>
+{% endblock %}

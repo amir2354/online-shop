@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block content %}
+    <div class="shop-layout">
+        <aside class="categories">
+            <h3>دسته‌بندی‌ها</h3>
+            <a href="{% url 'product_list' %}" class="{% if not selected %}active{% endif %}">همه محصولات</a>
+            {% for category in categories %}
+                <a href="{% url 'product_list' %}?category={{ category.id }}" class="{% if selected == category.id|stringformat:'s' %}active{% endif %}">{{ category.name }}</a>
+            {% endfor %}
+        </aside>
+
+        <div class="shop-main">
+            <h1>محصولات</h1>
+            <ul class="product-grid">
+                {% for product in products %}
+                    <li>
+                        <a class="card" href="{% url 'product_detail' product.id %}">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" style="view-transition-name: product-{{ product.id }}" alt="{{ product.name }}" loading="lazy">
+                            {% else %}
+                                <div class="no-image">بدون عکس</div>
+                            {% endif %}
+                            <div class="overlay">
+                                <h3>{{ product.name }}</h3>
+                                <div class="category">{{ product.category.name }}</div>
+                                <div class="price">{{ product.price|intcomma:False }} تومان</div>
+                                {% if product.stock == 0 %}
+                                    <div class="out-of-stock">ناموجود</div>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                {% empty %}
+                    <li class="empty">محصولی پیدا نشد.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock %}

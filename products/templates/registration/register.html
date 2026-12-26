@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="auth-page">
+        <div class="auth-card">
+            <p class="brand">فروشگاه</p>
+            <h1>ثبت‌نام</h1>
+            <p class="subtitle">یه حساب بساز و خرید رو شروع کن</p>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">ثبت‌نام</button>
+            </form>
+            <p class="switch">حساب داری؟ <a href="{% url 'login' %}">وارد شو</a></p>
+        </div>
+    </div>
+{% endblock %}

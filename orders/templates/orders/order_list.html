@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block content %}
+    <div class="page">
+        <h1>سفارش‌های من</h1>
+
+        {% for order in orders %}
+            <section class="order">
+                <header>
+                    <h2>سفارش شماره {{ order.id }}</h2>
+                    <span class="muted">{{ order.created_at|date:"j F Y، H:i" }}</span>
+                </header>
+                <ul>
+                    {% for item in order.orderitem_set.all %}
+                        <li>
+                            <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                            <span class="muted">هر عدد {{ item.price|intcomma:False }} تومان</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% empty %}
+            <div class="empty">
+                <p>هنوز سفارشی ثبت نکردی.</p>
+                <a class="button" href="{% url 'product_list' %}">دیدن محصولات</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

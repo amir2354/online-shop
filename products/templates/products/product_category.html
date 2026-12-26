@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>دسته‌بندی‌ها</h1>
+    <ul>
+        {% for category in categories %}
+            <li>{{ category.name }}</li>
+        {% empty %}
+            <li>هنوز دسته‌ای نیست.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
