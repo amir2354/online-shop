@@ -1,5 +1,6 @@
 
 from django.shortcuts import render
+from products.models import Product
 from django.contrib.auth.decorators import login_required
 from .ai import answer_with_tools
 from django.core.cache import cache
@@ -8,6 +9,7 @@ from django.core.cache import cache
 def chat(request):
     question = ""
     answer = ""
+    products = []
     history = request.session.get("chat_history", [])
     if request.method == "POST":
         if "new_chat" in request.POST:
@@ -22,7 +24,8 @@ def chat(request):
             else :
                 cache.incr(key)
                 try:
-                    answer = answer_with_tools(question, history)
+                    answer, shown_ids = answer_with_tools(question, history)
+                    products = Product.objects.filter(id__in = shown_ids)
                     history.append({"role": "user", "content": question})
                     history.append({"role": "assistant", "content": answer})
                     history = history[-10:]
@@ -30,4 +33,4 @@ def chat(request):
                 except Exception:
                     answer = "الان نمی‌توانم پاسخ بدهم. کمی بعد دوباره امتحان کن."
             
-    return render(request, "assistant/chat.html", {"question": question, "answer": answer, "history" : history})
+    return render(request, "assistant/chat.html", {"question": question, "answer": answer, "history" : history, "products" : products})
